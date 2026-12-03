@@ -1,281 +1,168 @@
 .custom-board-page {
   position: relative;
-  background-color: #FFFFFF;
 }
-
-/* Main Layout */
 
 .designer-container {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr 1.4fr;
-  align-items: center;
-  gap: 30px;
-
-  min-height: 750px;
-  padding: 140px 5% 50px;
-
-  background-size: cover;
+  padding: 145px 6% 60px;
+  min-height: 740px;
   background-position: center;
-}
-
-/* Introduction */
-
-.designer-intro {
-  align-self: start;
-  padding-top: 50px;
+  background-size: cover;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 25px;
+  align-items: center;
 }
 
 .designer-intro h1 {
-  font-size: 40px;
-  line-height: 1.15;
-  margin-bottom: 20px;
+  font-size: clamp(32px,4vw,55px);
+  line-height: 1.1;
 }
 
 .designer-intro p {
   font-size: 14px;
   line-height: 1.7;
+  margin: 20px 0;
 }
 
 .designer-line {
-  width: 70px;
-  height: 4px;
-  background-color: #DD5471;
-  margin-top: 20px;
+  height: 5px;
+  width: 80px;
+  background: #DD5471;
 }
-
-/* Board Preview */
 
 .board-preview {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 .board-preview svg {
-  width: 100%;
-  max-width: 300px;
-  height: 500px;
-
-  filter: drop-shadow(5px 10px 8px #D9D9D9);
+  max-width: 100%;
+  width: 230px;
+  height: 460px;
 }
 
-/* Settings */
-
 .designer-options {
-  background-color: #FFFFFF;
-  border-radius: 15px;
+  background: #FFFFFF;
   padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #D9D9D9;
 }
 
 .designer-options h2 {
-  font-size: 21px;
-  margin-bottom: 15px;
+  font-size: 19px;
+  margin: 15px 0;
 }
 
-/* Board Shapes */
-
-.shape-options {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.shape-options button {
-  flex: 1;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-
-  background-color: #FFFFFF;
-  border: 1px solid #D9D9D9;
-  border-radius: 8px;
-
-  padding: 15px 5px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.shape-options button svg {
-  width: 35px;
-  height: 65px;
-}
-
-.shape-options .shape-selected {
-  border: 2px solid #0B2545;
-  background-color: #D9D9D9;
-}
-
-/* Design Tabs */
-
-.design-tabs,
-.pattern-options {
+.shape-options, .design-tabs, .pattern-options, .board-colors {
   display: flex;
   gap: 8px;
-  margin-bottom: 20px;
-}
-
-.design-tabs button,
-.pattern-options button {
-  flex: 1;
-
-  background-color: #FFFFFF;
-  color: #000000;
-
-  border: 1px solid #D9D9D9;
-  border-radius: 20px;
-
-  padding: 8px 5px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.design-tabs .design-selected,
-.pattern-options .design-selected {
-  background-color: #DD5471;
-  color: #FFFFFF;
-  border-color: #DD5471;
-}
-
-/* Board Colours */
-
-.board-colors {
-  display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 30px;
+}
+
+.shape-options button, .design-tabs button, .pattern-options button {
+  flex: 1;
+  background: #FFFFFF;
+  color: #0B2545;
+  border: 1px solid #D9D9D9;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.shape-options svg {
+  display: block;
+  width: 30px;
+  height: 60px;
+  margin: 0 auto 5px;
+}
+
+.shape-options .shape-selected, .design-tabs .design-selected, .pattern-options .design-selected {
+  border-color: #DD5471;
+  background: #D9D9D9;
+}
+
+.board-colors, .pattern-options {
+  margin-top: 15px;
 }
 
 .board-colors button {
-  width: 38px;
-  height: 38px;
-
+  width: 35px;
+  height: 35px;
   border: 1px solid #D9D9D9;
   border-radius: 50%;
-
-  cursor: pointer;
 }
 
 .board-colors .color-selected {
-  outline: 2px solid #0B2545;
-  outline-offset: 3px;
+  outline: 2px solid #DD5471;
+  outline-offset: 2px;
 }
 
-/* Logo Upload */
-
 .logo-upload {
+  margin-top: 15px;
+  border: 1px dashed #0B2545;
+  border-radius: 7px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
-
-  min-height: 130px;
-  padding: 20px;
-
-  border: 2px dashed #D9D9D9;
-  border-radius: 10px;
-
-  text-align: center;
-  font-size: 13px;
+  gap: 7px;
   cursor: pointer;
-  margin-bottom: 15px;
+  font-size: 13px;
 }
 
 .logo-upload input {
-  display: none;
+  max-width: 100%;
+  font-size: 11px;
 }
 
 .upload-symbol {
-  font-size: 28px;
-  color: #0B2545;
-}
-
-.logo-upload small {
-  font-size: 11px;
+  font-size: 24px;
 }
 
 .remove-design {
   background: none;
   border: none;
-
   color: #DD5471;
   font-size: 12px;
-  margin-bottom: 15px;
-
-  cursor: pointer;
+  margin: 8px 0;
 }
-
-/* Price and Add to Cart */
 
 .designer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-
   border-top: 1px solid #D9D9D9;
-  padding-top: 20px;
-  margin-top: 25px;
-}
-
-.designer-bottom p {
-  font-size: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
 }
 
 .designer-bottom h2 {
-  margin: 0;
-  font-size: 25px;
+  margin: 5px 0;
 }
 
 .designer-cart {
-  background-color: #0B2545;
+  background: #DD5471;
   color: #FFFFFF;
-
+  padding: 12px 20px;
   border: none;
-  border-radius: 5px;
-
-  padding: 14px 30px;
-  cursor: pointer;
+  border-radius: 6px;
 }
-
-.designer-cart:hover {
-  background-color: #DD5471;
-}
-
-/* Smaller Screens */
-
-@media (max-width: 1000px) {
-
+@media(max-width:900px) {
   .designer-container {
     grid-template-columns: 1fr 1fr;
   }
-
   .designer-intro {
-    grid-column: 1 / -1;
-    padding-top: 0;
+    grid-column: 1/-1;
   }
-
 }
-
-@media (max-width: 768px) {
-
+@media(max-width:768px) {
   .designer-container {
     grid-template-columns: 1fr;
-    padding: 40px 5%;
+    padding: 35px 5%;
   }
-
-  .designer-intro h1 {
-    font-size: 32px;
-  }
-
   .board-preview svg {
     height: 350px;
   }
-
-  .designer-options {
-    padding: 15px;
-  }
-
 }

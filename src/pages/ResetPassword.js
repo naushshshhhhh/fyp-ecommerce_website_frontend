@@ -1,105 +1,47 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
-import "./Login.css";
-import "./Auth.css";
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Navbar from '../components/Navbar';
+import './Login.css';
+import './Auth.css';
 
 function ResetPassword() {
-
   const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
+  const [sent, setSent] = useState(false);
 
-  const [otpSent, setOtpSent] = useState(false);
-
-  function sendOTP(event) {
-
-    const emailInput = event.currentTarget.form.elements.email;
-
-    if (!emailInput.reportValidity()) {
+  function sendOtp() {
+    if (!email.includes('@')) {
+      alert('Enter your email first.');
       return;
     }
-
-    setOtpSent(true);
-
-    alert("Your demo OTP is 123456");
+    setSent(true);
+    alert('Demo OTP: 123456. No email was sent.');
   }
-
-  function verifyOTP(event) {
+  function verify(event) {
     event.preventDefault();
-
-    const otp = event.target.otp.value;
-
-    if (!otpSent) {
-      alert("Please request an OTP first.");
-      return;
-    }
-
-    if (otp === "123456") {
-      navigate("/new-password");
+    if (sent && otp === '123456') {
+      navigate('/new-password');
     } else {
-      alert("Incorrect OTP. Please try again.");
+      alert('Incorrect OTP.');
     }
   }
-
   return (
     <div className="login-page">
-
-      <Navbar hideLogin={true} />
-
-      <div
-        className="login-background"
-        style={{
-          backgroundImage: 'url("/images/login-bg.png")'
-        }}
-      >
-
+      <Navbar hideLogin />
+      <div className="login-background" style={{ backgroundImage: 'url("/images/login-bg.png")' }}>
         <div className="login-card reset-card">
-
-          <h1>Reset Password</h1>
-
-          <form onSubmit={verifyOTP}>
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              onChange={() => setOtpSent(false)}
-              required
-            />
-
-            <div className="otp-input">
-
-              <input
-                type="text"
-                name="otp"
-                placeholder="OTP"
-                maxLength={6}
-                inputMode="numeric"
-                pattern="[0-9]{6}"
-                required
-              />
-
-              <button
-                type="button"
-                className="send-otp"
-                onClick={sendOTP}
-              >
-                {otpSent ? "Resend" : "Send OTP"}
-              </button>
-
-            </div>
-
-            <button type="submit" className="login-submit">
-              Verify OTP
-            </button>
-
+          <h1>Reset Password</h1><p>Enter your email and OTP.</p>
+          <form onSubmit={verify}>
+            <input type="email" placeholder="Email" aria-label="Email" value={email} onChange={event => setEmail(event.target.value)} required />
+            <button type="button" className="send-otp" onClick={sendOtp}>Send OTP</button>
+            <input className="otp-input" placeholder="Enter OTP" aria-label="OTP" value={otp} onChange={event => setOtp(event.target.value)} maxLength={6} required />
+            <button className="login-submit">Verify</button>
           </form>
-
+          <Link to="/login" className="login-link">Back to Login</Link>
         </div>
-
       </div>
-
     </div>
   );
 }
-
 export default ResetPassword;

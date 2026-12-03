@@ -1,81 +1,21 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import "./Footer.css";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import './Footer.css';
 
 function Footer() {
+  function subscribe(event) {
+    event.preventDefault();
+    alert('Newsletter signup is not connected yet.');
+  }
   return (
-    <footer
-      className="site-footer"
-      style={{
-        backgroundImage: 'url("/images/footer-bg.png")'
-      }}
-    >
-
+    <footer className="site-footer" style={{ backgroundImage: 'linear-gradient(#0B2545AA,#0B2545AA), url("/images/footer-bg.png")' }}>
       <div className="footer-content">
-
-        {/* Logo */}
-
-        <div className="footer-brand">
-          <img
-            src="/images/logo-white.png"
-            alt="LITTLE.HD"
-          />
-
-          <p>PREMIUM SKIMBOARDS</p>
-        </div>
-
-
-        {/* Shop Links */}
-
-        <div className="footer-shop">
-          <h4>SHOP</h4>
-
-          <Link to="/shop">All Boards</Link>
-          <Link to="/shop?category=supplies">Supply</Link>
-          <Link to="/shop?category=apparel">Apparel</Link>
-        </div>
-
-
-        {/* Newsletter */}
-
-        <div className="footer-newsletter">
-
-          <h4>STAY IN THE WAVES</h4>
-
-          <p>
-            Get updates, news and deals by following
-            us on social media.
-          </p>
-
-          <form
-            className="newsletter-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              alert("Newsletter is not connected yet.");
-            }}
-          >
-            <input
-              type="email"
-              placeholder="Enter your email"
-              aria-label="Email address"
-              required
-            />
-
-            <button type="submit" aria-label="Subscribe">
-              ➤
-            </button>
-          </form>
-
-        </div>
-
+        <div className="footer-brand"><img src="/images/logo-white.png" alt="LITTLE.HD" /><p>Made for the shore.</p></div>
+        <div className="footer-shop"><h3>Shop</h3><Link to="/shop?category=skimboards">Skimboards</Link><Link to="/shop?category=supplies">Supplies</Link><Link to="/shop?category=apparel">Apparel</Link><Link to="/custom-board">Custom Board</Link><Link to="/contact">Contact Us</Link></div>
+        <div className="footer-newsletter"><h3>Stay Updated</h3><p>Sign up for our latest news and products.</p><form onSubmit={subscribe}><input type="email" placeholder="Email address" aria-label="Newsletter email" required /><button>Subscribe</button></form></div>
       </div>
-
-      <div className="footer-bottom">
-        © 2026 LITTLE.HD. All rights reserved.
-      </div>
-
+      <p className="footer-copyright">© LITTLE.HD. All rights reserved.</p>
     </footer>
   );
 }
-
 export default Footer;

@@ -1,8 +1,6 @@
-/* Main Account Page */
-
 .account-page {
   position: relative;
-  background-color: #FFFFFF;
+  background: #FFFFFF;
   min-height: 100vh;
 }
 
@@ -12,7 +10,6 @@
 
 .account-container > h1 {
   font-size: 36px;
-  font-weight: 700;
   margin-bottom: 5px;
 }
 
@@ -20,8 +17,6 @@
   font-size: 14px;
   margin-bottom: 30px;
 }
-
-/* Account Layout */
 
 .account-layout {
   display: flex;
@@ -34,39 +29,28 @@
   min-width: 0;
 }
 
-/* Account Sidebar */
-
 .account-sidebar {
   width: 250px;
   flex-shrink: 0;
-
-  background-color: #FFFFFF;
   border: 1px solid #D9D9D9;
   border-radius: 15px;
-
   overflow: hidden;
 }
-
-/* Profile */
 
 .account-profile {
   text-align: center;
   padding: 25px 15px;
-
   border-bottom: 1px solid #D9D9D9;
 }
 
 .account-avatar {
   width: 80px;
   height: 80px;
-
-  background-color: #0B2545;
   border-radius: 50%;
-
+  background: #0B2545;
   display: flex;
   align-items: center;
   justify-content: center;
-
   margin: 0 auto 15px;
 }
 
@@ -80,59 +64,53 @@
   overflow-wrap: anywhere;
 }
 
-/* Sidebar Navigation */
-
 .account-menu {
   padding: 12px;
 }
 
 .account-menu a {
   display: block;
-
-  color: #000000;
   text-decoration: none;
-
+  color: #000000;
   padding: 14px 20px;
   margin-bottom: 5px;
-
   border-radius: 8px;
   font-size: 14px;
 }
 
-.account-menu a:hover {
-  background-color: #D9D9D9;
-}
-
-.account-menu a.active {
-  background-color: #D9D9D9;
+.account-menu a.active, .account-menu a:hover {
+  background: #D9D9D9;
   font-weight: 600;
 }
 
-/* Logout */
+.account-menu .account-admin-link {
+  background: #DD5471;
+  color: #FFFFFF;
+}
+
+.account-menu .account-admin-link:hover {
+  background: #0B2545;
+}
 
 .account-logout {
   padding: 20px 30px;
   border-top: 1px solid #D9D9D9;
 }
 
-.account-logout a {
-  color: #000000;
-  text-decoration: none;
+.account-logout button {
+  background: none;
+  border: none;
   font-size: 14px;
 }
 
-.account-logout a:hover {
+.account-logout button:hover {
   color: #DD5471;
 }
 
-/* Content Cards */
-
 .account-card {
-  background-color: #FFFFFF;
-
+  background: #FFFFFF;
   border: 1px solid #D9D9D9;
   border-radius: 15px;
-
   padding: 25px;
   margin-bottom: 25px;
 }
@@ -142,19 +120,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-
   margin-bottom: 25px;
+  flex-wrap: wrap;
 }
 
-.account-card-heading h2 {
+.account-card-heading h2, .address-form h2 {
   font-size: 20px;
 }
 
 .account-card-heading span {
   font-size: 13px;
 }
-
-/* Account Form */
 
 .account-form {
   display: grid;
@@ -167,151 +143,88 @@
   font-size: 14px;
 }
 
-.account-form input,
-.account-form select {
+.account-form input, .account-form select {
   width: 100%;
   min-width: 0;
-
-  background-color: #FFFFFF;
+  padding: 12px;
   border: 1px solid #D9D9D9;
   border-radius: 5px;
-
-  padding: 12px;
+  background: #FFFFFF;
   font-size: 14px;
-  outline: none;
 }
 
-.account-form input:focus,
-.account-form select:focus {
-  border-color: #0B2545;
-}
-
-.account-form input:disabled,
-.account-form select:disabled {
-  background-color: #FFFFFF;
+.account-form input:disabled, .account-form select:disabled {
   color: #000000;
   opacity: 1;
 }
 
-/* Password */
-
 .account-password {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
-
+  padding: 12px;
   border: 1px solid #D9D9D9;
   border-radius: 5px;
-  padding: 12px;
 }
 
 .account-password a {
-  color: #0B2545;
   font-size: 12px;
   text-decoration: none;
 }
 
-/* Pink Button */
+.account-pink-button, .account-navy-button, .account-outline-button {
+  display: inline-block;
+  border: 1px solid transparent;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+}
 
 .account-pink-button {
-  display: inline-block;
-
-  background-color: #DD5471;
-  color: #FFFFFF;
-
-  border: none;
-  border-radius: 6px;
-
-  padding: 12px 22px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.account-pink-button:hover {
-  background-color: #0B2545;
-}
-
-/* Outline Button */
-
-.account-outline-button {
-  background-color: #FFFFFF;
-  color: #0B2545;
-
-  border: 1px solid #0B2545;
-  border-radius: 6px;
-
-  padding: 10px 22px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.account-outline-button:hover {
-  background-color: #0B2545;
+  background: #DD5471;
   color: #FFFFFF;
 }
-
-/* Navy Button */
 
 .account-navy-button {
-  display: inline-block;
-
-  background-color: #0B2545;
+  background: #0B2545;
   color: #FFFFFF;
-
-  text-decoration: none;
-  border-radius: 6px;
-
-  padding: 12px 30px;
-  font-size: 13px;
-
   margin-top: 20px;
 }
 
-.account-navy-button:hover {
-  background-color: #DD5471;
+.account-outline-button {
+  background: #FFFFFF;
+  color: #0B2545;
+  border-color: #0B2545;
 }
-
-/* Empty Page Content */
 
 .account-empty {
   min-height: 350px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   padding: 30px;
 }
 
-.account-empty svg {
-  margin-bottom: 20px;
-}
-
-.account-empty h3 {
-  font-size: 22px;
-  margin-bottom: 10px;
+.account-empty svg, .account-empty h3 {
+  margin-bottom: 12px;
 }
 
 .account-empty p {
   font-size: 13px;
 }
 
-/* Saved Addresses */
-
 .saved-address {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
-
+  padding: 25px;
   border: 1px solid #D9D9D9;
   border-radius: 10px;
-
-  padding: 25px;
   margin-bottom: 15px;
 }
 
@@ -325,148 +238,65 @@
   line-height: 1.8;
 }
 
-/* Default Address Label */
-
 .default-address {
   display: inline-block;
-
-  background-color: #D9D9D9;
+  background: #D9D9D9;
   color: #0B2545;
-
   font-size: 11px;
   padding: 5px 12px;
   border-radius: 15px;
-
-  margin-left: 10px;
 }
 
-/* Address Buttons */
-
-.address-actions {
+.address-actions, .address-form-buttons {
   display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
+  flex-wrap: wrap;
 }
-
-/* Add and Edit Address Form */
 
 .address-form {
   border-top: 1px solid #D9D9D9;
-
   padding-top: 25px;
   margin-top: 25px;
 }
 
 .address-form h2 {
-  font-size: 20px;
   margin-bottom: 25px;
 }
 
 .address-form-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 15px;
-
   margin-top: 25px;
 }
-
-/* Tablet Design */
-
-@media (max-width: 1000px) {
-
+@media(max-width:1000px) {
   .account-container {
     padding-left: 5%;
     padding-right: 5%;
   }
-
   .account-sidebar {
     width: 200px;
   }
-
   .account-layout {
     gap: 20px;
   }
-
-  .account-form {
-    grid-template-columns: 120px 1fr;
-  }
-
   .saved-address {
     flex-direction: column;
   }
-
 }
-
-/* Mobile Design */
-
-@media (max-width: 768px) {
-
+@media(max-width:768px) {
   .account-container {
     padding: 30px 5%;
   }
-
-  .account-container > h1 {
-    font-size: 28px;
-  }
-
   .account-layout {
     flex-direction: column;
   }
-
-  .account-sidebar {
+  .account-sidebar, .account-content {
     width: 100%;
   }
-
-  .account-content {
-    width: 100%;
-  }
-
   .account-form {
     grid-template-columns: 1fr;
     gap: 10px;
   }
-
-  .account-form input,
-  .account-form select {
-    margin-bottom: 10px;
-  }
-
-  .account-card {
-    padding: 20px;
-  }
-
-  .account-card-heading {
-    flex-wrap: wrap;
-  }
-
   .account-empty {
     min-height: 250px;
-    padding: 15px;
   }
- /* Admin Dashboard Link */
-
-.account-menu .account-admin-link {
-  background-color: #DD5471;
-  color: #FFFFFF;
-}
-
-.account-menu .account-admin-link:hover {
-  background-color: #0B2545;
-  color: #FFFFFF;
-}
-
-/* Logout Button */
-
-.account-logout button {
-  background-color: transparent;
-  border: none;
-  color: #000000;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.account-logout button:hover {
-  color: #DD5471;
-}
 }

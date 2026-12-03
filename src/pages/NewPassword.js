@@ -1,75 +1,36 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
-import "./Login.css";
-import "./Auth.css";
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Navbar from '../components/Navbar';
+import './Login.css';
+import './Auth.css';
 
 function NewPassword() {
-
   const navigate = useNavigate();
-
-  function resetPassword(event) {
+  function reset(event) {
     event.preventDefault();
-
-    const password = event.target.password.value;
-    const confirmPassword = event.target.confirmPassword.value;
-
-    if (password !== confirmPassword) {
-      alert("Passwords do not match.");
+    const form = event.currentTarget;
+    if (form.password.value !== form.confirmPassword.value) {
+      alert('Passwords do not match.');
       return;
     }
-
-    alert("Password reset demo completed.");
-
-    navigate("/login");
+    alert('Demo complete. Your demo account password has not changed.');
+    navigate('/login');
   }
-
   return (
     <div className="login-page">
-
-      <Navbar hideLogin={true} />
-
-      <div
-        className="login-background"
-        style={{
-          backgroundImage: 'url("/images/login-bg.png")'
-        }}
-      >
-
+      <Navbar hideLogin />
+      <div className="login-background" style={{ backgroundImage: 'url("/images/login-bg.png")' }}>
         <div className="login-card reset-card">
-
-          <h1>Reset Password</h1>
-
-          <form onSubmit={resetPassword}>
-
-            <input
-              type="password"
-              name="password"
-              placeholder="New Password"
-              minLength={8}
-              required
-            />
-
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirm Password"
-              minLength={8}
-              required
-            />
-
-            <button type="submit" className="login-submit">
-              Reset Password
-            </button>
-
+          <h1>New Password</h1>
+          <form onSubmit={reset}>
+            <input name="password" type="password" placeholder="New Password" aria-label="New password" minLength={8} required />
+            <input name="confirmPassword" type="password" placeholder="Confirm Password" aria-label="Confirm password" required />
+            <button className="login-submit">Reset Password</button>
           </form>
-
+          <Link to="/login" className="login-link">Back to Login</Link>
         </div>
-
       </div>
-
     </div>
   );
 }
-
 export default NewPassword;

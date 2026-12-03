@@ -1,103 +1,99 @@
 .site-navbar {
-  background-color: #0B2545;
-  width: 100%;
-  min-height: 90px;
-  padding: 20px 4%;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  border-radius: 0 0 30px 30px;
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 20px 4%;
+  background: #0B2545;
+  color: #FFFFFF;
+  border-radius: 0 0 30px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   z-index: 10;
+}
+
+.site-navbar a {
+  color: #FFFFFF;
+  text-decoration: none;
 }
 
 .site-logo {
   width: 130px;
+  flex-shrink: 0;
 }
 
-.site-nav-links {
+.site-logo img {
+  width: 100%;
+  display: block;
+}
+
+.site-nav-links, .nav-actions {
   display: flex;
   align-items: center;
   gap: 30px;
 }
 
-.site-nav-links a {
-  color: #FFFFFF;
-  text-decoration: none;
+.site-nav-links {
   font-size: 14px;
+  font-weight: 600;
 }
 
-.site-nav-links a:hover {
-  color: #DD5471;
+.nav-login {
+  background: #DD5471;
+  padding: 10px 24px;
+  border-radius: 7px;
+  white-space: nowrap;
 }
 
-/* Login button */
-
-.site-nav-links .nav-login {
-  background-color: #DD5471;
-  color: #FFFFFF;
-  padding: 12px 40px;
-  border-radius: 30px;
+.shop-menu {
+  position: relative;
+  padding: 10px 0;
 }
-
-.site-nav-links .nav-login:hover {
-  background-color: #FFFFFF;
-  color: #0B2545;
-}
-
-/* Shop dropdown */
 
 .shop-dropdown {
-  position: relative;
-  padding: 15px 0;
-}
-
-.dropdown-menu {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
-  background-color: #0B2545;
-  min-width: 180px;
-  border-radius: 10px;
-  overflow: hidden;
+  min-width: 170px;
+  background: #0B2545;
+  padding: 8px;
+  border-radius: 8px;
 }
 
-.dropdown-menu a {
+.shop-dropdown a {
   display: block;
-  padding: 14px 20px;
+  padding: 10px;
 }
 
-.dropdown-menu a:hover {
-  background-color: #DD5471;
-  color: #FFFFFF;
-}
-
-.shop-dropdown:hover .dropdown-menu,
-.shop-dropdown:focus-within .dropdown-menu {
+.shop-menu:hover .shop-dropdown, .shop-menu:focus-within .shop-dropdown {
   display: block;
 }
 
-/* Smaller screens */
-
-@media (max-width: 768px) {
+.shop-dropdown a:hover {
+  background: #DD5471;
+}
+@media(max-width: 768px) {
   .site-navbar {
     position: relative;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .site-nav-links {
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
+    padding: 16px;
+    gap: 12px;
   }
-
-  .site-nav-links a {
-    font-size: 12px;
+  .site-nav-links {
+    order: 3;
+    width: 100%;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .nav-actions {
+    gap: 12px;
+  }
+  .site-logo {
+    width: 100px;
   }
 }
