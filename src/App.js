@@ -1,44 +1,109 @@
-import './App.css';
-import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
-import Login from './pages/Login';
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
 
-function Home() {
-  const navigate = useNavigate();
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import ResetPassword from "./pages/ResetPassword";
+import NewPassword from "./pages/NewPassword";
+import Shop from "./pages/Shop";
+import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
+import OrderConfirmation from "./pages/OrderConfirmation";
+import CustomBoard from "./pages/CustomBoard";
+import ProductDetails from "./pages/ProductDetails";
 
+import "./App.css";
+
+
+function ComingSoon() {
   return (
-    <div className="App">
-      <nav className="navbar">
-        <h2>LittleHD</h2>
+    <div style={{
+      padding: "100px 20px",
+      textAlign: "center"
+    }}>
 
-        <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/">Shop</Link>
-          <Link to="/">About</Link>
-          <Link to="/">Contact</Link>
-        </div>
+      <h1>Coming Soon</h1>
 
-        <div className="nav-buttons">
-          <button onClick={() => navigate('/login')}>Login</button>
-          <button>Cart (0)</button>
-        </div>
-      </nav>
+      <p>This page is under development.</p>
 
-      <main className="hero">
-        <h1>Welcome to LittleHD</h1>
-        <p>Your online shopping experience starts here.</p>
-        <button className="shop-button">Shop Now</button>
-      </main>
+      <Link to="/">Back to Home</Link>
+
     </div>
   );
 }
 
+
 function App() {
   return (
     <BrowserRouter>
+
       <Routes>
+
+        {/* Homepage */}
+
         <Route path="/" element={<Home />} />
+
+        {/* Authentication */}
+
         <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
+        />
+
+        <Route
+          path="/new-password"
+          element={<NewPassword />}
+        />
+
+        {/* Shop */}
+
+        <Route path="/shop" element={<Shop />} />
+
+        {/* Product Details */}
+
+        <Route
+          path="/product/:id"
+          element={<ProductDetails />}
+        />
+
+        {/* Custom Board Designer */}
+
+        <Route
+          path="/custom-board"
+          element={<CustomBoard />}
+        />
+
+        {/* Contact Us */}
+
+        <Route path="/contact" element={<Contact />} />
+
+        {/* Shopping Cart */}
+
+        <Route path="/cart" element={<Cart />} />
+
+        {/* Order Confirmation */}
+
+        <Route
+          path="/order-confirmation"
+          element={<OrderConfirmation />}
+        />
+
+        {/* Unfinished Pages */}
+
+        <Route path="*" element={<ComingSoon />} />
+
       </Routes>
+
     </BrowserRouter>
   );
 }

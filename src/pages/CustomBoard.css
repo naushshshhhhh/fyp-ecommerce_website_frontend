@@ -1,0 +1,281 @@
+.custom-board-page {
+  position: relative;
+  background-color: #FFFFFF;
+}
+
+/* Main Layout */
+
+.designer-container {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.4fr;
+  align-items: center;
+  gap: 30px;
+
+  min-height: 750px;
+  padding: 140px 5% 50px;
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Introduction */
+
+.designer-intro {
+  align-self: start;
+  padding-top: 50px;
+}
+
+.designer-intro h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.designer-intro p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.designer-line {
+  width: 70px;
+  height: 4px;
+  background-color: #DD5471;
+  margin-top: 20px;
+}
+
+/* Board Preview */
+
+.board-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.board-preview svg {
+  width: 100%;
+  max-width: 300px;
+  height: 500px;
+
+  filter: drop-shadow(5px 10px 8px #D9D9D9);
+}
+
+/* Settings */
+
+.designer-options {
+  background-color: #FFFFFF;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.designer-options h2 {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+/* Board Shapes */
+
+.shape-options {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.shape-options button {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  background-color: #FFFFFF;
+  border: 1px solid #D9D9D9;
+  border-radius: 8px;
+
+  padding: 15px 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shape-options button svg {
+  width: 35px;
+  height: 65px;
+}
+
+.shape-options .shape-selected {
+  border: 2px solid #0B2545;
+  background-color: #D9D9D9;
+}
+
+/* Design Tabs */
+
+.design-tabs,
+.pattern-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.design-tabs button,
+.pattern-options button {
+  flex: 1;
+
+  background-color: #FFFFFF;
+  color: #000000;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 20px;
+
+  padding: 8px 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.design-tabs .design-selected,
+.pattern-options .design-selected {
+  background-color: #DD5471;
+  color: #FFFFFF;
+  border-color: #DD5471;
+}
+
+/* Board Colours */
+
+.board-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.board-colors button {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.board-colors .color-selected {
+  outline: 2px solid #0B2545;
+  outline-offset: 3px;
+}
+
+/* Logo Upload */
+
+.logo-upload {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 130px;
+  padding: 20px;
+
+  border: 2px dashed #D9D9D9;
+  border-radius: 10px;
+
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.logo-upload input {
+  display: none;
+}
+
+.upload-symbol {
+  font-size: 28px;
+  color: #0B2545;
+}
+
+.logo-upload small {
+  font-size: 11px;
+}
+
+.remove-design {
+  background: none;
+  border: none;
+
+  color: #DD5471;
+  font-size: 12px;
+  margin-bottom: 15px;
+
+  cursor: pointer;
+}
+
+/* Price and Add to Cart */
+
+.designer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  border-top: 1px solid #D9D9D9;
+  padding-top: 20px;
+  margin-top: 25px;
+}
+
+.designer-bottom p {
+  font-size: 12px;
+}
+
+.designer-bottom h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.designer-cart {
+  background-color: #0B2545;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 5px;
+
+  padding: 14px 30px;
+  cursor: pointer;
+}
+
+.designer-cart:hover {
+  background-color: #DD5471;
+}
+
+/* Smaller Screens */
+
+@media (max-width: 1000px) {
+
+  .designer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .designer-intro {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .designer-container {
+    grid-template-columns: 1fr;
+    padding: 40px 5%;
+  }
+
+  .designer-intro h1 {
+    font-size: 32px;
+  }
+
+  .board-preview svg {
+    height: 350px;
+  }
+
+  .designer-options {
+    padding: 15px;
+  }
+
+}

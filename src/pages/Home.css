@@ -1,0 +1,199 @@
+.home-page {
+  background-color: #FFFFFF;
+  color: #000000;
+  position: relative;
+}
+
+/* Hero Banner */
+
+.home-hero {
+  width: 100%;
+  height: 75vw;
+  max-height: 1000px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 100px 5% 0;
+}
+
+.hero-content {
+  width: 44%;
+  color: #FFFFFF;
+}
+
+.hero-content h1 {
+  font-size: clamp(30px, 5.5vw, 85px);
+  line-height: 1.05;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Pink Buttons */
+
+.pink-button {
+  display: inline-block;
+  background-color: #DD5471;
+  color: #FFFFFF;
+
+  padding: 15px 35px;
+  border-radius: 30px;
+
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.pink-button:hover {
+  background-color: #0B2545;
+}
+
+/* Featured Boards */
+
+.featured-boards {
+  padding: 40px 5%;
+  text-align: center;
+}
+
+.featured-boards h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.featured-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.featured-card {
+  background-color: #D9D9D9;
+  color: #000000;
+
+  border-radius: 15px;
+  padding: 30px 20px;
+
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.featured-card:hover {
+  transform: translateY(-5px);
+}
+
+.featured-card img {
+  width: 100%;
+  height: clamp(180px, 25vw, 380px);
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.featured-card h3 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.featured-card p {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.board-type {
+  display: inline-block;
+  background-color: #0B2545;
+  color: #FFFFFF;
+
+  padding: 5px 25px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* Middle Product Card */
+
+.pink-card {
+  background-color: #DD5471;
+  color: #FFFFFF;
+}
+
+.pink-card .board-type {
+  background-color: #D9D9D9;
+  color: #000000;
+}
+
+/* Custom Board Section */
+
+.custom-section {
+  padding: 20px 5% 60px;
+}
+
+.custom-banner {
+  min-height: 400px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 25px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 50px 5%;
+}
+
+.custom-content {
+  color: #FFFFFF;
+}
+
+.custom-content p {
+  font-size: 18px;
+  letter-spacing: 6px;
+  font-weight: bold;
+}
+
+.pink-line {
+  background-color: #DD5471;
+  width: 100px;
+  height: 4px;
+  margin: 12px 0;
+}
+
+.custom-content h2 {
+  font-size: clamp(32px, 5vw, 70px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+/* Mobile Design */
+
+@media (max-width: 768px) {
+  .home-hero {
+    min-height: 400px;
+    padding-top: 0;
+  }
+
+  .hero-content {
+    width: 65%;
+  }
+
+  .featured-products {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card img {
+    height: 280px;
+  }
+
+  .custom-banner {
+    min-height: 300px;
+    padding: 30px;
+  }
+
+  .pink-button {
+    padding: 12px 22px;
+  }
+}

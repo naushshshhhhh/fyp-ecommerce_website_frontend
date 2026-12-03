@@ -1,0 +1,285 @@
+.cart-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Cart Layout */
+
+.cart-container {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: start;
+  gap: 50px;
+
+  padding: 140px 5% 60px;
+  flex: 1;
+}
+
+.continue-shopping {
+  display: inline-block;
+  color: #0B2545;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.cart-left h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.cart-left > p {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Product Card */
+
+.cart-product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 20px;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 15px;
+}
+
+.cart-product img {
+  width: 65px;
+  height: 130px;
+  object-fit: contain;
+}
+
+.cart-product-info {
+  flex: 1;
+}
+
+.cart-product-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.cart-product-info p {
+  font-size: 12px;
+}
+
+/* Quantity Buttons */
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 5px;
+}
+
+.cart-quantity button {
+  width: 28px;
+  height: 32px;
+
+  background-color: #D9D9D9;
+  border: none;
+
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-quantity span {
+  padding: 0 12px;
+}
+
+.cart-quantity button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Delete Product */
+
+.cart-delete {
+  border: none;
+  background-color: transparent;
+  color: #000000;
+  cursor: pointer;
+}
+
+.cart-delete:hover {
+  color: #DD5471;
+}
+
+/* Empty Cart */
+
+.cart-empty {
+  padding: 60px 20px;
+  text-align: center;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 15px;
+}
+
+.cart-empty p {
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+
+.cart-empty a {
+  color: #DD5471;
+}
+
+/* Payment Card */
+
+.cart-payment {
+  border: 1px solid #D9D9D9;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.cart-payment h2 {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.cart-payment label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* Card Types */
+
+.card-types {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.card-types button {
+  flex: 1;
+
+  background-color: #FFFFFF;
+  color: #0B2545;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 5px;
+
+  padding: 12px 5px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card-types .selected-card {
+  border: 2px solid #DD5471;
+}
+
+/* Card Inputs */
+
+.cart-payment input {
+  width: 100%;
+  height: 45px;
+
+  padding: 12px;
+  margin-bottom: 18px;
+
+  border: 1px solid #D9D9D9;
+  border-radius: 5px;
+
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.card-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.cart-payment hr {
+  border: none;
+  border-top: 1px solid #D9D9D9;
+  margin: 10px 0 20px;
+}
+
+/* Price Summary */
+
+.cart-summary > div {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.cart-summary .cart-total {
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+/* Checkout Button */
+
+.checkout-button {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: #0B2545;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 18px 20px;
+  margin-top: 20px;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background-color: #DD5471;
+}
+
+.checkout-button:disabled {
+  background-color: #D9D9D9;
+  color: #000000;
+  cursor: not-allowed;
+}
+
+.payment-demo {
+  text-align: center;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* Mobile Design */
+
+@media (max-width: 1000px) {
+  .cart-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-container {
+    padding: 30px 5%;
+  }
+
+  .cart-product {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cart-payment {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,113 @@
+/* Register Card */
+
+.register-card {
+  width: 460px;
+  padding: 30px 40px;
+}
+
+.register-card h1 {
+  margin-bottom: 20px;
+}
+
+.register-card input {
+  height: 42px;
+  margin-bottom: 10px;
+}
+
+/* Terms and Conditions */
+
+.register-terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.register-terms input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+
+  margin: 0;
+  accent-color: #0B2545;
+  cursor: pointer;
+}
+
+/* Already Have an Account */
+
+.auth-bottom-text {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.auth-bottom-text a {
+  color: #0B2545;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-bottom-text a:hover {
+  color: #DD5471;
+}
+
+/* Reset Password Card */
+
+.reset-card {
+  width: 460px;
+  padding: 40px;
+}
+
+.reset-card h1 {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+/* OTP Input and Button */
+
+.otp-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.otp-input input {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.send-otp {
+  background-color: #0B2545;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 5px;
+
+  padding: 12px 18px;
+  height: 50px;
+
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.send-otp:hover {
+  background-color: #DD5471;
+}
+
+/* Mobile Design */
+
+@media (max-width: 768px) {
+
+  .register-card,
+  .reset-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 25px;
+  }
+
+}
