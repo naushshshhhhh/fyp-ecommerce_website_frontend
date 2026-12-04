@@ -8,8 +8,10 @@ function AccountSidebar() {
   const email = sessionStorage.getItem('email');
   const user = getDemoUsers().find(item => item.email === email);
   function logout() {
+    sessionStorage.removeItem('token');
     sessionStorage.removeItem('role');
     sessionStorage.removeItem('email');
+    sessionStorage.removeItem('name');  
     navigate('/login');
   }
   return (

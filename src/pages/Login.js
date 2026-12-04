@@ -1,28 +1,34 @@
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import { getDemoUsers } from '../services/demoUsers';
+import { apiRequest, saveSession } from '../services/api';
 import './Login.css';
+
 function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  function handleLogin(event) {
+
+  async function handleLogin(event) {
     event.preventDefault();
     const email = event.target.email.value.trim().toLowerCase();
     const password = event.target.password.value;
-    const passwords = { 'admin@littlehd.com': 'Admin123', 'customer@littlehd.com': 'Customer123' };
-    const user = getDemoUsers().find(u => u.email === email);
-    if (!user || passwords[email] !== password) {
-      alert('Incorrect email or password.');
-      return;
+
+    try {
+      const data = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        body: { email, password },
+      });
+      saveSession(data);
+      navigate(location.state?.from === '/cart' ? '/cart' : '/account');
+    } catch (err) {
+      alert(err.message);
     }
-    sessionStorage.setItem('role', user.role);
-    sessionStorage.setItem('email', user.email);
-    navigate(location.state?.from === '/cart' ? '/cart' : '/account');
   }
+
   function socialLogin() {
     alert('Social login is not connected yet.');
   }
+
   return <div className="login-page">
     <Navbar hideLogin={true} />
     <div className="login-background" style={{ backgroundImage: 'url("/images/login-bg.png")' }}>
