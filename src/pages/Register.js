@@ -27,8 +27,7 @@ function Register() {
         method: 'POST',
         body: { name, email, password },
       });
-      saveSession(data); // logs the new customer in straight away
-      navigate('/account');
+      navigate('/login');
     } catch (err) {
       alert(err.message);
     } finally {
